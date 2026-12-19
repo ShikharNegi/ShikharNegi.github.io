@@ -171,6 +171,13 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
 .screen.vid{display:block;background:#dfe9f7}
 .screen.vid video{display:block;width:100%;height:100%;object-fit:cover}
 .soon{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:var(--tertiary-container);color:var(--on-tertiary-container);font-size:14px;font-weight:500}
+
+#projects .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:center}
+.shotp{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--outline-variant);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.ftext{display:flex;flex-direction:column;min-width:0}
+@media(max-width:700px){.card.feature{grid-template-columns:minmax(0,1fr)}.shotp{max-width:260px;margin:0 auto}}
+@media(max-width:900px){#projects .cards{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -273,13 +280,15 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
   <div class="wrap">
     <h2>Projects</h2>
     <div class="cards">
-      <div class="card">
-        <img class="thumb" src="images/slabless-pregrade.jpg" width="900" height="548" alt="Slabless pre-grade result: estimated grade 7 to 8, with scores for centering, corners, edges and surface" loading="lazy">
+      <div class="card feature">
+        <img class="shotp" src="images/slabless-home.jpg" width="600" height="1070" alt="Slabless home screen with collection value chart, Scan a card and Pre-grade buttons, and recently added cards" loading="lazy">
+        <div class="ftext">
         <div class="label">Android app</div>
         <h3>Slabless</h3>
         <p>A free, offline-first trading card app with no subscriptions. It scans cards with the camera, matches them to the right set and tracks your collection's value over time. An OpenCV pipeline checks centering, corners, edges and surface from a short tilt video to give an estimated pre-grade.</p>
         <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">CameraX</span><span class="chip">ML Kit</span><span class="chip">OpenCV</span></div>
         <div class="act"><span class="soon">Coming soon to Google Play</span></div>
+        </div>
       </div>
       <div class="card">
         <img class="thumb" src="images/restock-summary.jpg" width="900" height="512" alt="Daily summary from the Telegram bot: 12 in stock, 41 sold out, 53 tracked" loading="lazy">
