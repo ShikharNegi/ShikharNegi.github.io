@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shikhar Singh Negi</title>
+<meta name="claude:search" content="A one-page personal portfolio site for a backend software engineer, styled with Material 3 colours and components. A slideshow at the top rotates through a code card, a status card and project screenshots. It shows work history as a timeline, side projects, skills as chips, and links to a CV, GitHub and LinkedIn. Like a developer resume website or personal homepage.">
+<meta name="description" content="Shikhar Singh Negi, backend software engineer in Dublin. Java and Spring Boot microservices for payments, billing and subscriptions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Material 3 colour roles, generated from a blue seed (light and dark) */
+:root{color-scheme:light dark;
+--primary:light-dark(#415f91,#aac7ff);--on-primary:light-dark(#ffffff,#0a305f);
+--primary-container:light-dark(#d6e3ff,#284777);--on-primary-container:light-dark(#001b3e,#d6e3ff);
+--secondary-container:light-dark(#dae2f9,#3e4759);--on-secondary-container:light-dark(#131c2b,#dae2f9);
+--tertiary:light-dark(#705575,#ddbce0);--tertiary-container:light-dark(#fad8fd,#573e5c);--on-tertiary-container:light-dark(#28132e,#fad8fd);
+--surface:light-dark(#f9f9ff,#111318);--on-surface:light-dark(#191c20,#e2e2e9);--on-surface-variant:light-dark(#44474e,#c4c6d0);
+--sc-low:light-dark(#f3f3fa,#191c20);--sc:light-dark(#ededf4,#1d2024);--sc-high:light-dark(#e7e8ee,#282a2f);
+--outline:light-dark(#74777f,#8e9099);--outline-variant:light-dark(#c4c6d0,#44474e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--surface);color:var(--on-surface);font:400 16px/1.5 "Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(40px,6vw,57px);line-height:1.1;letter-spacing:-.25px}
+h2{font-size:clamp(28px,3.2vw,32px);line-height:1.25;margin-bottom:24px}
+h3{font-size:22px;line-height:1.3;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(4vw,16px)}
+
+/* Top app bar */
+header.bar{position:sticky;top:0;z-index:5;background:var(--surface);padding:8px max(4vw,16px);border-bottom:1px solid var(--outline-variant)}
+header.bar .wrap{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:48px}
+header.bar b{font-size:20px;font-weight:500;margin-right:auto}
+header.bar nav{display:flex;gap:4px}
+header.bar nav a{color:var(--on-surface-variant);text-decoration:none;font-weight:500;font-size:14px;padding:12px 14px;border-radius:20px}
+header.bar nav a:hover{background:var(--sc-high);color:var(--on-surface)}
+
+/* Buttons */
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:22px;font-weight:500;font-size:14px;letter-spacing:.1px;text-decoration:none;transition:background .2s,box-shadow .2s}
+.filled{background:var(--primary);color:var(--on-primary)}
+.filled:hover{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.outlined{border:1px solid var(--outline);color:var(--primary)}
+.tonal:hover,.outlined:hover{background:var(--sc-high)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* Hero */
+.hero{max-width:860px;margin:0 auto 0 0}
+.hero-wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:16px;font-weight:500;color:var(--primary);margin-bottom:12px}
+.lead{font-size:18px;color:var(--on-surface-variant);margin-top:20px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--sc);border-radius:16px;padding:20px}
+.stat b{display:block;font-size:28px;font-weight:400;color:var(--primary);line-height:1.2}
+.stat span{font-size:14px;color:var(--on-surface-variant)}
+
+/* Timeline */
+.tl{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px;align-items:center}
+.row .lab{font-weight:500;font-size:15px}
+.row .lab small{display:block;font-weight:400;color:var(--on-surface-variant);font-size:13px}
+.track{position:relative;height:8px;background:var(--sc-high);border-radius:4px}
+.bar2{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--primary)}
+.bar2.t{background:var(--tertiary)}
+.axis{display:flex;justify-content:space-between;margin:8px 0 0 calc(14em + 16px);font-size:12px;color:var(--on-surface-variant)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--sc-low);border:1px solid var(--outline-variant);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.card p{font-size:15px;color:var(--on-surface-variant)}
+.label{font-size:12px;font-weight:500;letter-spacing:.5px;color:var(--primary);margin-bottom:8px}
+.card .chips{margin-top:auto;padding-top:8px}
+.list{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--outline-variant)}
+.list li{padding:16px 0;border-bottom:1px solid var(--outline-variant);color:var(--on-surface-variant);font-size:15px}
+.list li b{color:var(--on-surface);font-weight:500}
+.alt{background:var(--sc-low)}
+.alt .card{background:var(--surface)}
+.card .act{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--outline-variant);border-radius:8px;font-size:14px;font-weight:500;color:var(--on-surface-variant)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.skills .card h3{font-size:16px;font-weight:500;margin-bottom:12px}
+.chip.k{background:var(--secondary-container);border-color:transparent;color:var(--on-secondary-container)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+/* Contact */
+.contact{background:var(--primary-container);color:var(--on-primary-container);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.contact p{color:var(--on-primary-container)}
+.mail{font-size:clamp(20px,2.6vw,24px);color:var(--on-primary-container);overflow-wrap:anywhere}
+footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size:13px}
+
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.axis{margin-left:0}.skills,.edu{grid-template-columns:minmax(0,1fr)}header.bar nav{display:none}}
+.hero2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.code{background:var(--sc);border:1px solid var(--outline-variant);border-radius:16px;overflow:hidden}
+.tabbar{background:var(--sc-high);padding:8px 12px 0}
+.tab{display:inline-block;background:var(--sc);border-radius:8px 8px 0 0;padding:6px 14px;font-size:13px;color:var(--on-surface-variant)}
+.code pre{margin:0;padding:20px;overflow-x:auto;font:14px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--on-surface)}
+.k{color:var(--tertiary)}.ty{color:var(--primary);font-weight:500}.s{color:light-dark(#3b6939,#a0d49b)}
+.now{background:var(--sc-low);border:1px solid var(--outline-variant);border-radius:28px;padding:24px}
+.nowhead{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:light-dark(#3b6939,#a0d49b);box-shadow:0 0 0 4px light-dark(#bcf0b4,#22501f)}
+.now ul{list-style:none;margin:0;padding:0}
+.now li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--outline-variant)}
+.now li svg{flex:none;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--secondary-container);fill:var(--on-secondary-container)}
+.now b{display:block;font-weight:500}.now span{font-size:14px;color:var(--on-surface-variant)}
+.phonewrap{margin:0;display:flex;flex-direction:column;align-items:center}
+.phone{width:min(260px,70vw);aspect-ratio:9/19;background:#1b1b1f;border-radius:40px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.screen{height:100%;border-radius:30px;overflow:hidden;background:#111318;display:flex;flex-direction:column;color:#e2e2e9}
+.appbar{padding:28px 18px 10px;font-size:18px;font-weight:500}
+.view{position:relative;flex:1;margin:4px 14px;border-radius:18px;background:linear-gradient(#2a2d35,#1d2024);display:grid;place-items:center}
+.cardshape{width:56%;aspect-ratio:63/88;border-radius:8px;background:linear-gradient(160deg,#ffd76a,#e9a93b);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.c{position:absolute;width:22px;height:22px;border:3px solid #aac7ff}
+.tl{top:14%;left:14%;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.tr{top:14%;right:14%;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.bl{bottom:14%;left:14%;border-right:0;border-top:0;border-radius:0 0 0 8px}.br{bottom:14%;right:14%;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.sheet{margin:12px 14px;padding:14px;border-radius:18px;background:#282a2f;font-size:13px}
+.sheet b{display:block;font-weight:500;font-size:14px}.sheet span{color:#c4c6d0}
+.prog{height:4px;border-radius:2px;background:#44474e;margin-top:10px}.prog div{width:60%;height:100%;border-radius:2px;background:#aac7ff}
+.navbar{display:flex;justify-content:space-around;padding:12px 0 18px}.navbar span{width:24px;height:4px;border-radius:2px;background:#44474e}.navbar .on{background:#aac7ff}
+.phonewrap figcaption{font-size:13px;color:var(--on-surface-variant);margin-top:12px;text-align:center;max-width:30ch}
+@media(max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}}
+
+.hero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.car{background:var(--sc-low);border:1px solid var(--outline-variant);border-radius:28px;padding:16px 16px 8px}
+.track2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.track2::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:8px;min-height:470px;display:flex;flex-direction:column}
+.slabel{font-size:14px;font-weight:500;color:var(--primary);margin:0 0 12px 4px}
+.sbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+.car .now{border:0;background:transparent;padding:0 4px}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:4px;padding-top:4px}
+.ib{width:44px;height:44px;border:0;border-radius:22px;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--on-surface-variant)}
+.ib:hover{background:var(--sc-high)}.ib svg{width:24px;height:24px;fill:currentColor}
+.dots{display:flex;gap:0}
+.dots button{width:28px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:8px;height:8px;border-radius:4px;background:var(--outline-variant);transition:width .2s,background .2s}
+.dots button[aria-current=true]::after{width:20px;background:var(--primary)}
+.phone{width:min(200px,56vw)}
+.car .code pre{font-size:13px}
+.term{background:var(--sc);border:1px solid var(--outline-variant);border-radius:16px;overflow:hidden}
+.term .tab{display:block;border-radius:0;background:var(--sc-high);padding:8px 14px}
+.term pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--on-surface-variant)}
+.msg{margin:16px 0 0 auto;max-width:88%;background:var(--primary-container);color:var(--on-primary-container);border-radius:20px 20px 4px 20px;padding:12px 16px}
+.msg .who{font-size:12px;font-weight:500;opacity:.8}.msg b{display:block;font-weight:500}.msg span{font-size:14px}
+.note{font-size:13px;color:var(--on-surface-variant);margin:14px 0 0}
+.ask{display:flex;align-items:center;gap:10px;background:var(--sc-high);border-radius:28px;padding:12px 18px;font-size:15px}
+.ask svg{flex:none;width:20px;height:20px;fill:var(--on-surface-variant)}
+.bars{display:grid;gap:12px;margin-top:20px}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:var(--on-surface-variant)}
+.bars i{display:block;height:24px;border-radius:6px;background:var(--primary)}
+.bars div:first-child i{background:var(--tertiary)}
+@media(max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}.slide{min-height:0}}
+
+.shot{margin:0;display:flex;flex-direction:column;align-items:center}
+.shot img{display:block;max-width:100%;height:auto;border-radius:16px;border:1px solid var(--outline-variant)}
+.shot img.tall{max-height:400px;width:auto}
+.shot figcaption{font-size:13px;color:var(--on-surface-variant);margin-top:10px;text-align:center}
+.thumb{display:block;width:calc(100% + 48px);max-width:none;height:auto;margin:-24px -24px 20px;border-radius:15px 15px 0 0;border-bottom:1px solid var(--outline-variant);aspect-ratio:16/9;object-fit:cover;object-position:top}
+.screen.vid{display:block;background:#dfe9f7}
+.screen.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.soon{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:var(--tertiary-container);color:var(--on-tertiary-container);font-size:14px;font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <b>Shikhar Singh Negi</b>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap hero2">
+    <div>
+      <div class="eyebrow">Backend software engineer, Dublin</div>
+      <h1>Java and Spring Boot services for payments, billing and subscriptions</h1>
+      <p class="lead">I spent nearly four years at Verizon, from intern to Software Engineer 2. Since then I've completed an MSc in Computer Science at University College Dublin and shipped my own projects, including Slabless, an Android app for trading card collectors.</p>
+      <div class="btns">
+                <a class="btn filled" href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5 1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11l-5 5zm-7 4v-2h14v2H5z"/></svg>Download CV</a>
+        <a class="btn tonal" href="https://github.com/ShikharNegi">GitHub</a>
+        <a class="btn outlined" href="https://www.linkedin.com/in/shikhar-singh-n-105079114/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="car" id="car" aria-roledescription="carousel" aria-label="About me and my projects">
+      <div class="track2" id="track2" tabindex="0">
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5: About me"><div class="slabel">About me</div><div class="sbody"><div class="code" aria-label="Code card">
+      <div class="tabbar"><span class="tab">Shikhar.java</span></div>
+<pre><code><span class="k">public class</span> <span class="ty">Shikhar</span> {
+    <span class="ty">String</span>   role       = <span class="s">"Backend Software Engineer"</span>;
+    <span class="ty">String</span>   basedIn    = <span class="s">"Dublin, Ireland"</span>;
+    <span class="ty">String</span>[] stack      = { <span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
+                             <span class="s">"REST"</span>, <span class="s">"PostgreSQL"</span> };
+    <span class="ty">String</span>   experience = <span class="s">"Nearly 4 years at Verizon"</span>;
+    <span class="ty">String</span>   building   = <span class="s">"Slabless"</span>;
+    <span class="k">boolean</span>  openToWork = <span class="k">true</span>;
+}</code></pre>
+    </div></div></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Right now"><div class="slabel">Right now</div><div class="sbody"><div class="now">
+      <div class="nowhead"><span class="dot"></span>Right now</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z"/></svg><div><b>Open to backend roles</b><span>Java and Spring Boot, in Dublin</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg><div><b>Building Slabless</b><span>A free Android app for trading card collectors</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg><div><b>MSc Computer Science</b><span>University College Dublin, 2025</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg><div><b>Based in Dublin</b><span>Ireland</span></div></li>
+      </ul>
+    </div></div></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Slabless, Android app"><div class="slabel">Slabless, Android app</div><div class="sbody"><figure class="phonewrap" style="margin:0">
+      <div class="phone"><div class="screen vid"><video src="images/slabless-scan.mp4" poster="images/slabless-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Slabless scanning two Pokémon cards and adding them to a collection"></video></div></div>
+      <figcaption>Scanning two cards and adding them to the collection, sped up.</figcaption>
+    </figure></div></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Restock tracker"><div class="slabel">Restock tracker</div><div class="sbody"><figure class="shot"><img src="images/restock-alerts.jpg" width="900" height="594" alt="Two Telegram restock alerts from the PokeStock bot, each naming a product, its price and the store"><figcaption>Real alerts from the tracker's Telegram bot.</figcaption></figure></div></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: HAB Risk Dashboard"><div class="slabel">HAB Risk Dashboard</div><div class="sbody"><figure class="shot"><img class="tall" src="images/hab-assistant.jpg" width="752" height="908" alt="HAB Assistant chat answering a question about bloom risk at a monitoring site, with site analytics above"><figcaption>The dashboard's LLM assistant answering a risk question.</figcaption></figure></div></div>
+      </div>
+      <div class="ctrl">
+        <button class="ib" id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="ib" id="pause" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 24 24"><path id="pp" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+        <button class="ib" id="next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-label="At a glance">
+  <div class="wrap stats">
+    <div class="stat"><b>4 years</b><span>at Verizon, intern to SE2</span></div>
+    <div class="stat"><b>Java</b><span>Spring Boot, REST, microservices</span></div>
+    <div class="stat"><b>MSc</b><span>Computer Science, UCD, 2:1</span></div>
+    <div class="stat"><b>Dublin</b><span>open to backend roles</span></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="tl" id="tl"></div>
+    <div class="axis" id="axis"></div>
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <div class="label">Software Engineer 2, Jul 2022 to May 2024</div>
+        <h3>Payments and device upgrades</h3>
+        <p>Promoted from SE1. I designed and ran Java and Spring Boot services for subscription management, financial transactions and device upgrade workflows, and led delivery of the Trade-In and Device Upgrade programs from requirements to production. On Trade-In, the Java service sat between Salesforce and the partners handling the devices, with a daily batch retrying any call that failed.</p>
+      </div>
+      <div class="card">
+        <div class="label">Production work</div>
+        <h3>Keeping a daily batch job alive</h3>
+        <p>I owned a daily production batch that updated customers' loan payment status. As data grew, its query hit platform limits and failed. I split the workload so it scales within those limits, reviewed it with our architect and tested it against millions of dummy records before release.</p>
+      </div>
+      <div class="card">
+        <div class="label">Design decision</div>
+        <h3>Isolating a risky partner call</h3>
+        <p>When we added upgrade support for the wearable line, I argued for putting its third-party call in its own order instead of bundling it with the main one. Our architect agreed, and in pre-production that isolation made a failing partner call easy to pinpoint.</p>
+      </div>
+    </div>
+    <ul class="list">
+      <li><b>Software Engineer 1, Sep 2020 to Jun 2022.</b> Java microservices for customer plans, subscription updates and promotional pricing, and REST APIs used by internal and customer-facing platforms.</li>
+      <li><b>Production support.</b> Diagnosed high-impact incidents, found the root cause and shipped permanent fixes.</li>
+      <li><b>Intern, Feb to May 2020.</b> Internal tooling with Python, Flask and AWS Lambda.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="label">Android app</div>
+        <h3>Slabless</h3>
+        <p>A free, offline-first trading card app with no subscriptions. It scans cards with the camera, matches them to the right set and tracks your collection's value over time. An OpenCV pipeline checks centering, corners, edges and surface from a short tilt video to give an estimated pre-grade.</p>
+        <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">CameraX</span><span class="chip">ML Kit</span><span class="chip">OpenCV</span></div>
+        <div class="act"><span class="soon">Coming soon to Google Play</span></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="images/restock-summary.jpg" width="900" height="512" alt="Daily summary from the Telegram bot: 12 in stock, 41 sold out, 53 tracked" loading="lazy">
+        <div class="label">Monitoring service</div>
+        <h3>Pokémon TCG restock tracker</h3>
+        <p>Watches Irish retail sites for stock changes and sends Telegram alerts. It runs on a Google Cloud VM and checks every minute, using the stores' public product data and remembering what changed since the last check. It also sends a daily summary, which on 19 Dec covered 53 products.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Google Cloud</span><span class="chip">Telegram API</span></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="images/hab-overview.jpg" width="1200" height="762" alt="HAB Risk Analysis Dashboard with a list of monitoring sites and the risk summary for one site" loading="lazy">
+        <div class="label">Full-stack, MSc final-year project</div>
+        <h3>HAB Risk Dashboard</h3>
+        <p>A dashboard for harmful algal bloom alerts at monitoring sites around Ireland, with REST APIs for filtering and aggregation and an LLM assistant that answers risk questions in plain language.</p>
+        <div class="chips"><span class="chip">Flask</span><span class="chip">React</span><span class="chip">PostgreSQL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card"><h3>Backend</h3><div class="chips"><span class="chip k">Java</span><span class="chip k">Spring Boot</span><span class="chip k">REST API design</span><span class="chip k">Microservices</span></div></div>
+      <div class="card"><h3>Data</h3><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Batch processing</span></div></div>
+      <div class="card"><h3>Cloud and delivery</h3><div class="chips"><span class="chip">AWS Lambda</span><span class="chip">Google Cloud</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI/CD</span></div></div>
+      <div class="card"><h3>Also</h3><div class="chips"><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">Python</span><span class="chip">Salesforce Apex</span><span class="chip">Agile</span><span class="chip">Incident management</span></div></div>
+    </div>
+    <h2 style="margin-top:48px">Education</h2>
+    <div class="edu">
+      <div class="card"><div class="label">2024 to 2025</div><h3>MSc Computer Science</h3><p>University College Dublin, 2:1</p></div>
+      <div class="card"><div class="label">2016 to 2020</div><h3>BTech Software Engineering</h3><p>SRM Institute of Science and Technology</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" style="padding-top:0">
+  <div class="wrap contact">
+    <h2>Get in touch</h2>
+    <p>I'm looking for backend roles in Dublin. The quickest way to reach me is email.</p>
+    <p><a class="mail" href="mailto:shikharnegi@outlook.com">shikharnegi@outlook.com</a></p>
+    <div class="btns">
+      <a class="btn filled" href="cv.pdf">Download CV</a>
+      <a class="btn tonal" href="https://github.com/ShikharNegi">GitHub</a>
+      <a class="btn tonal" href="https://www.linkedin.com/in/shikhar-singh-n-105079114/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Shikhar Singh Negi, Dublin, Ireland</div></footer>
+
+<script>
+{
+  const start = 2020, end = 2027, span = (end - start) * 12;
+  const pos = (y, m) => ((y - start) * 12 + (m - 1)) / span * 100;
+  const rows = [
+    ["Verizon intern", "Python, Flask, AWS", 2020, 2, 2020, 6, ""],
+    ["Software Engineer 1", "Verizon", 2020, 9, 2022, 7, ""],
+    ["Software Engineer 2", "Verizon", 2022, 7, 2024, 6, ""],
+    ["MSc Computer Science", "University College Dublin", 2024, 9, 2025, 9, "t"],
+    ["Own projects", "Slabless and more", 2025, 1, 2026, 12, "t"]
+  ];
+  document.getElementById("tl").innerHTML = rows.map(r => {
+    const l = pos(r[2], r[3]), w = pos(r[4], r[5]) - l;
+    return `<div class="row"><div class="lab">${r[0]}<small>${r[1]}</small></div><div class="track"><div class="bar2 ${r[6]}" style="left:${l}%;width:${w}%"></div></div></div>`;
+  }).join("");
+  const yrs = [];
+  for (let y = start; y <= end; y++) yrs.push(`<span>${y === end ? "" : y}</span>`);
+  document.getElementById("axis").innerHTML = yrs.join("");
+}
+{
+  const t = document.getElementById("track2"), sl = [...t.children], dots = document.getElementById("dots");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, playing = !still, timer = null, hold = false;
+  dots.innerHTML = sl.map((s, k) => `<button type="button" aria-label="Show slide ${k + 1}"></button>`).join("");
+  const db = [...dots.children];
+  const mark = () => db.forEach((b, k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
+  const go = k => { i = (k + sl.length) % sl.length; t.scrollTo({ left: sl[i].offsetLeft - t.offsetLeft, behavior: still ? "auto" : "smooth" }); mark(); };
+  const tick = () => { if (playing && !hold && !document.hidden) go(i + 1); };
+  const pp = document.getElementById("pp"), pb = document.getElementById("pause");
+  const setPlay = p => { playing = p; pp.setAttribute("d", p ? "M6 19h4V5H6v14zm8-14v14h4V5h-4z" : "M8 5v14l11-7z"); pb.setAttribute("aria-label", p ? "Pause slideshow" : "Play slideshow"); };
+  setPlay(playing);
+  timer = setInterval(tick, 6000);
+  document.getElementById("prev").addEventListener("click", () => go(i - 1));
+  document.getElementById("next").addEventListener("click", () => go(i + 1));
+  pb.addEventListener("click", () => setPlay(!playing));
+  db.forEach((b, k) => b.addEventListener("click", () => { go(k); setPlay(false); }));
+  const car = document.getElementById("car");
+  car.addEventListener("mouseenter", () => hold = true);
+  car.addEventListener("mouseleave", () => hold = false);
+  car.addEventListener("focusin", () => hold = true);
+  car.addEventListener("focusout", () => hold = false);
+  t.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); } });
+  let st;
+  t.addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => { const k = Math.round(t.scrollLeft / t.clientWidth); if (k !== i) { i = k; mark(); } }, 120); });
+  mark();
+}
+</script>
+</body>
+</html>
