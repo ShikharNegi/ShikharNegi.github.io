@@ -6,6 +6,17 @@
 <title>Shikhar Singh Negi</title>
 <meta name="claude:search" content="A one-page personal portfolio site for a backend software engineer, styled with Material 3 colours and components. A slideshow at the top rotates through a code card, a status card and project screenshots. It shows work history as a timeline, side projects, skills as chips, and links to a CV, GitHub and LinkedIn. Like a developer resume website or personal homepage.">
 <meta name="description" content="Shikhar Singh Negi, backend software engineer in Dublin. Java and Spring Boot microservices for payments, billing and subscriptions.">
+<link rel="canonical" href="https://shikharnegi.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shikharnegi.github.io/">
+<meta property="og:title" content="Shikhar Singh Negi, backend software engineer">
+<meta property="og:description" content="Java and Spring Boot services for payments, billing and subscriptions. Dublin, Ireland.">
+<meta property="og:image" content="https://shikharnegi.github.io/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shikhar Singh Negi, backend software engineer, Dublin">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -72,7 +83,9 @@ header.bar nav a:hover{background:var(--sc-high);color:var(--on-surface)}
 .track{position:relative;height:8px;background:var(--sc-high);border-radius:4px}
 .bar2{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--primary)}
 .bar2.t{background:var(--tertiary)}
-.axis{display:flex;justify-content:space-between;margin:8px 0 0 calc(14em + 16px);font-size:12px;color:var(--on-surface-variant)}
+.axis{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px;margin-top:8px;color:var(--on-surface-variant)}
+.years{grid-column:2;position:relative;height:18px;font-size:12px}
+.years span{position:absolute;top:0}
 
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -102,7 +115,7 @@ header.bar nav a:hover{background:var(--sc-high);color:var(--on-surface)}
 footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size:13px}
 
 @media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.axis{margin-left:0}.skills,.edu{grid-template-columns:minmax(0,1fr)}header.bar nav{display:none}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.axis{grid-template-columns:minmax(0,1fr)}.years{grid-column:1}.skills,.edu{grid-template-columns:minmax(0,1fr)}header.bar nav{width:100%;justify-content:space-between;gap:0}header.bar nav a{padding:12px 8px}html{scroll-padding-top:120px}}
 .hero2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
 .code{background:var(--sc);border:1px solid var(--outline-variant);border-radius:16px;overflow:hidden}
 .tabbar{background:var(--sc-high);padding:8px 12px 0}
@@ -244,7 +257,7 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
 
 <section class="band" style="padding-top:0" aria-label="At a glance">
   <div class="wrap stats">
-    <div class="stat"><b>4 years</b><span>at Verizon, intern to SE2</span></div>
+    <div class="stat"><b>Nearly 4</b><span>years at Verizon, after an internship there</span></div>
     <div class="stat"><b>Java</b><span>Spring Boot, REST, microservices</span></div>
     <div class="stat"><b>MSc</b><span>Computer Science, UCD, 2:1</span></div>
     <div class="stat"><b>Dublin</b><span>open to backend roles</span></div>
@@ -260,7 +273,7 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
       <div class="card">
         <div class="label">Software Engineer 2, Jul 2022 to May 2024</div>
         <h3>Payments and device upgrades</h3>
-        <p>Promoted from SE1. I designed and ran Java and Spring Boot services for subscription management, financial transactions and device upgrade workflows, and led delivery of the Trade-In and Device Upgrade programs from requirements to production. On Trade-In, the Java service sat between Salesforce and the partners handling the devices, with a daily batch retrying any call that failed.</p>
+        <p>Promoted from SE1. I built and supported Java and Spring Boot services for payments, subscriptions and device upgrades, and led delivery of the Trade-In feature from requirements to production. Its Java service sat between Salesforce and the partners handling the devices, with a daily batch retrying any call that failed. I also led the India Salesforce team and mentored two new joiners.</p>
       </div>
       <div class="card">
         <div class="label">Production work</div>
@@ -313,9 +326,9 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
     <h2>Skills</h2>
     <div class="skills">
       <div class="card"><h3>Backend</h3><div class="chips"><span class="chip k">Java</span><span class="chip k">Spring Boot</span><span class="chip k">REST API design</span><span class="chip k">Microservices</span></div></div>
-      <div class="card"><h3>Data</h3><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Batch processing</span></div></div>
-      <div class="card"><h3>Cloud and delivery</h3><div class="chips"><span class="chip">AWS Lambda</span><span class="chip">Google Cloud</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI/CD</span></div></div>
-      <div class="card"><h3>Also</h3><div class="chips"><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">Python</span><span class="chip">Salesforce Apex</span><span class="chip">Agile</span><span class="chip">Incident management</span></div></div>
+      <div class="card"><h3>Data</h3><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Batch processing</span></div></div>
+      <div class="card"><h3>Cloud and delivery</h3><div class="chips"><span class="chip">AWS Lambda</span><span class="chip">Google Cloud</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI/CD</span><span class="chip">Splunk</span></div></div>
+      <div class="card"><h3>Also</h3><div class="chips"><span class="chip">Kotlin</span><span class="chip">Android</span><span class="chip">Python</span><span class="chip">Salesforce Apex</span><span class="chip">Salesforce Industries (Vlocity)</span><span class="chip">Agile</span><span class="chip">Incident management</span></div></div>
     </div>
     <h2 style="margin-top:48px">Education</h2>
     <div class="edu">
@@ -357,8 +370,8 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
     return `<div class="row"><div class="lab">${r[0]}<small>${r[1]}</small></div><div class="track"><div class="bar2 ${r[6]}" style="left:${l}%;width:${w}%"></div></div></div>`;
   }).join("");
   const yrs = [];
-  for (let y = start; y <= end; y++) yrs.push(`<span>${y === end ? "" : y}</span>`);
-  document.getElementById("axis").innerHTML = yrs.join("");
+  for (let y = start; y < end; y++) yrs.push(`<span style="left:${pos(y, 1)}%">${y}</span>`);
+  document.getElementById("axis").innerHTML = `<div class="years">${yrs.join("")}</div>`;
 }
 {
   const t = document.getElementById("track2"), sl = [...t.children], dots = document.getElementById("dots");
