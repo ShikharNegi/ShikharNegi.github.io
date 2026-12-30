@@ -195,7 +195,7 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
     <div>
       <div class="eyebrow">Backend software engineer, Dublin</div>
       <h1>Java and Spring Boot services for payments, billing and subscriptions</h1>
-      <p class="lead">I spent nearly four years at Verizon, from intern to Software Engineer 2. Since then I've completed an MSc in Computer Science at University College Dublin and shipped my own projects, including Slabless, an Android app for trading card collectors.</p>
+      <p class="lead">I spent nearly four years at Verizon, from intern to Software Engineer 2. Since then I've completed an MSc in Computer Science at University College Dublin and built my own projects, including Slabless, an Android app for trading card collectors.</p>
       <div class="btns">
                 <a class="btn filled" href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5 1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11l-5 5zm-7 4v-2h14v2H5z"/></svg>Download CV</a>
         <a class="btn tonal" href="https://github.com/ShikharNegi">GitHub</a>
@@ -270,7 +270,7 @@ footer{padding:24px max(4vw,16px) 40px;color:var(--on-surface-variant);font-size
       <div class="card">
         <div class="label">Design decision</div>
         <h3>Isolating a risky partner call</h3>
-        <p>When we added upgrade support for the wearable line, I argued for putting its third-party call in its own order instead of bundling it with the main one. Our architect agreed, and in pre-production that isolation made a failing partner call easy to pinpoint.</p>
+        <p>When wearables got a second plan, their provisioning calls were going to share one Salesforce orchestration plan with the main line's. If the main line succeeded and the wearable failed, the whole order would be stuck. I argued for a separate child plan, and our architect agreed. The main line no longer relied on the wearable and could complete without it, and in pre-production testing we could see quickly when a failure came from the partner.</p>
       </div>
     </div>
   </div>
